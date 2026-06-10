@@ -1,0 +1,94 @@
+:root {
+    --cor-principal: #FC0A07;
+    --cor-secundaria: #332A2A;
+}
+
+body {
+    background-color: #332A2A;
+}
+
+header {
+    position: -webkit-sticky; /* Suporte para navegadores Safari antigos */
+    position: sticky;        /* Faz o elemento grudar ao rolar */
+    top: 0;                  /* Define o ponto onde ele vai grudar (no topo) */
+    z-index: 1000;           /* Garante que fique por cima do conteúdo */
+    background-color: #633F3F;
+}
+
+.title {
+    color: var(--cor-principal);
+}
+
+.container-carrossel {
+  position: relative;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.carrossel {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  width: 100%;
+  max-width: 300px;
+}
+
+/* O "snap" agora aplica-se ao container do slide */
+.slide {
+  flex: 0 0 100%;
+  width: 100%;
+  position: relative; /* Permite posicionar as setas dentro dele */
+  scroll-snap-align: start;
+}
+
+.slide img {
+  width: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Estilo visual das setas */
+.seta {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: rgba(0, 0, 0, 0.5);
+  color: white;
+  padding: 16px;
+  text-decoration: none;
+  font-size: 24px;
+  font-weight: bold;
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  transition: 0.3s;
+}
+
+.seta:hover {
+  background-color: rgba(0, 0, 0, 0.8);
+}
+
+.seta-esquerda { left: 10px; }
+.seta-direita { right: 10px; }
+
+/* Esconder barra de rolagem */
+.carrossel::-webkit-scrollbar { display: none; }
+.carrossel { -ms-overflow-style: none; scrollbar-width: none; }
+
+
+.container-flex {
+  display: flex;            /* Alinha os filhos em linha (lado a lado) */
+  gap: 20px;                /* Cria um espaçamento uniforme entre as seções */
+  width: 100%;              /* Garante que o container ocupe a largura total */
+}
+
+.coluna {
+  flex: 1;                  /* Faz com que todas as seções tenham larguras iguais */
+  padding: 20px;
+  background-color: #f4f4f4;
+}
